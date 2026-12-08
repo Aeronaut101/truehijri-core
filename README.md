@@ -23,6 +23,26 @@ Looking for **9 regional committees** (including Pakistan MORA Ruet-e-Hilal, Pal
 - `GET /api/oss/v1/sources`
 - `GET /api/oss/v1/current?source=chicago-hilal&includeCalculatedReference=true`
 
+## Supported `source` Identifiers
+
+Pass any exact slug below as `?source=<slug>` (GET) or `"source": "<slug>"` (POST):
+
+| `source` Slug | Committee / Authority | Region | Tier |
+| :--- | :--- | :--- | :--- |
+| `chicago-hilal` | Chicago Hilal Committee | North America (US) | **Free OSS** |
+| `umm-al-qura` | Umm al-Qura (Reference Baseline) | Saudi Arabia | **Free OSS** |
+| `toronto-hilal` | Hilal Committee of Metropolitan Toronto | Canada | Paid Cloud |
+| `new-crescent-uk` | New Crescent Society | United Kingdom | Paid Cloud |
+| `wifaqul-ulama-uk` | Wifaqul Ulama UK | United Kingdom | Paid Cloud |
+| `moonsighting-australia` | Moonsighting Australia | Australia | Paid Cloud |
+| `indonesia-bmkg` | Kemenag RI / BMKG (MABIMS) | Indonesia / SE Asia | Paid Cloud |
+| `pakistan-ruet` | Central Ruet-e-Hilal Committee (MORA) | Pakistan | Paid Cloud |
+| `palestine-darifta` | Dar al-Ifta al-Filastiniyah | Palestine / Jerusalem | Paid Cloud |
+
+## Developer Documentation
+
+Interactive multi-language API documentation (TypeScript, Python, Java, Go, C#, cURL) and a live playground are built directly into the [TrueHijri Demo Web App](https://github.com/Aeronaut101/truehijri-demo-web) at `/docs` (and automatically load on any `developers.<your-domain>` custom subdomain once deployed).
+
 ## License
 
 MIT — Built for the **BuildGood** hackathon.
