@@ -120,7 +120,7 @@ export const chicagoHilalAdapter: CommitteeAdapter = {
   async fetchRecentMonths(limit = 40): Promise<LunarMonthRecord[]> {
     const url = `https://chicagohilal.org/wp-json/wp/v2/posts?per_page=${Math.min(limit, 100)}&_fields=date,link,title,content`;
     const res = await fetch(url, {
-      headers: { "User-Agent": "HilalAPI/1.0 (+https://build.launchgood.com)" },
+      headers: { "User-Agent": "TrueHijriAPI/1.0 (+https://build.launchgood.com)" },
       signal: AbortSignal.timeout(15_000),
     });
     if (!res.ok) {

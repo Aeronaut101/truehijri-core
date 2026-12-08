@@ -1,22 +1,24 @@
-# hilal-core (MIT)
+# TrueHijri Core (MIT)
 
-Open-source sunnah moon-sighting Hijri calendar engine, adapter framework, and per-committee 29th-night polling scheduler.
+**Open-source Sunnah moon-sighting Hijri calendar engine & zero-database live API.**
 
-## Features
-- **Zero-database live engine** serving verified current Hijri dates and 29th/30th month status.
-- **Two flagship OSS sources included:**
-  - `chicago-hilal` — Chicago Hilal Committee (physical sighting via official WP JSON feed)
-  - `umm-al-qura` — Saudi Umm al-Qura deterministic calculated baseline
-- **Strict No-Silent-Fallback Contract:** If a physical sighting committee has not announced by its cutoff, responses return `sightingStatus: "pending_announcement"` and `fallbackUsed: false` rather than silently substituting calculated Saudi dates.
-- **29th-Night Polling Window Math:** Calculates dormant, pre-window, active 29th-night, and overdue states per committee timezone.
+## Why TrueHijri?
 
-## Quick Start
-```bash
-npm install
-npm test
-```
+Other Hijri calendar services rely on pre-calculated astronomical tables and force users to manually tweak `+1` / `-1` day offsets whenever their local committee declares a 29-day or 30-day lunar month. **TrueHijri** follows the **Sunnah moonsighting method** directly from official regional moonsighting committees—delivering the **true** verified Hijri date automatically, with **zero silent fallbacks** (`fallbackUsed: false`).
 
-## Endpoints (Express Router)
-- `GET /health`
-- `GET /sources`
-- `GET /current?source=chicago-hilal&afterMaghrib=false&includeCalculatedReference=true`
+## Included Open-Source Sources (2 Flagship Committees)
+
+- `chicago-hilal` — **Chicago Hilal Committee** (North America, verified physical sighting via official WordPress JSON feed)
+- `umm-al-qura` — **Umm al-Qura** (Saudi Arabia deterministic reference for explicit side-by-side comparison)
+
+Looking for **9 regional committees** (including Pakistan MORA Ruet-e-Hilal, Palestine Dar al-Ifta, Indonesia Kemenag/MABIMS, UK, Australia, and Canada), multi-year PostgreSQL history, and batch business ledger conversion? See **TrueHijri Cloud API** and the live [TrueHijri Demo Web App](https://github.com/Aeronaut101/truehijri-demo-web).
+
+## Endpoints (`/api/oss/v1/*`)
+
+- `GET /api/oss/v1/health`
+- `GET /api/oss/v1/sources`
+- `GET /api/oss/v1/current?source=chicago-hilal&includeCalculatedReference=true`
+
+## License
+
+MIT — Built for the **BuildGood** hackathon.
