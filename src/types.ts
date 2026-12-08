@@ -3,6 +3,23 @@ export type CommitteeMethodology =
   | "rukyat_criteria"
   | "calculated";
 
+export type SightingScope =
+  | "local"
+  | "national"
+  | "continental"
+  | "regional_mou"
+  | "regional_shared"
+  | "regional_criteria"
+  | "global"
+  | "calculated_local"
+  | "calculated_global";
+
+export type OpticalAidPolicy =
+  | "naked_eye_only"
+  | "optical_aid_allowed"
+  | "astronomical_threshold"
+  | "calculated";
+
 export type CommitteeTier = "oss" | "paid";
 
 export type SightingStatus =
@@ -30,12 +47,16 @@ export interface CommitteeMetadata {
   region:
     | "north_america"
     | "uk_europe"
+    | "africa"
     | "middle_east"
     | "south_southeast_asia"
     | "asia_pacific";
   countryCode: string;
   timezone: string;
   methodology: CommitteeMethodology;
+  sightingScope: SightingScope;
+  opticalAidPolicy: OpticalAidPolicy;
+  criteriaSummary: string;
   tier: CommitteeTier;
   adapterType: AdapterType;
   officialUrl: string;
@@ -71,6 +92,9 @@ export interface CurrentLunarResponse {
   source: string;
   committeeName: string;
   methodology: CommitteeMethodology;
+  sightingScope: SightingScope;
+  opticalAidPolicy: OpticalAidPolicy;
+  criteriaSummary: string;
   timezone: string;
   gregorianDate: string;
   afterMaghrib: boolean;
