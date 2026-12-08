@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/truehijri-logo.svg" width="72" height="72" alt="TrueHijri Logo" />
+</p>
+
 # TrueHijri Core (MIT)
 
 **Open-source Sunnah moon-sighting Hijri calendar engine & zero-database live API.**
