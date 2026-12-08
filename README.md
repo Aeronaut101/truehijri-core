@@ -15,7 +15,7 @@ Other Hijri calendar services rely on pre-calculated astronomical tables and for
 - `chicago-hilal` — **Chicago Hilal Committee** (North America, verified physical sighting via official WordPress JSON feed)
 - `umm-al-qura` — **Umm al-Qura** (Saudi Arabia deterministic reference for explicit side-by-side comparison)
 
-Looking for **9 regional committees** (including Pakistan MORA Ruet-e-Hilal, Palestine Dar al-Ifta, Indonesia Kemenag/MABIMS, UK, Australia, and Canada), multi-year PostgreSQL history, and batch business ledger conversion? See **TrueHijri Cloud API** and the live [TrueHijri Demo Web App](https://github.com/Aeronaut101/truehijri-demo-web).
+Looking for **13 regional committees** (including Pakistan MORA Ruet-e-Hilal, Palestine Dar al-Ifta, Indonesia Kemenag/MABIMS, UK, Australia, and Canada), multi-year PostgreSQL history, and batch business ledger conversion? See **TrueHijri Cloud API** and the live [TrueHijri Demo Web App](https://github.com/Aeronaut101/truehijri-demo-web).
 
 ## Endpoints (`/api/oss/v1/*`)
 
@@ -31,13 +31,17 @@ Pass any exact slug below as `?source=<slug>` (GET) or `"source": "<slug>"` (POS
 | :--- | :--- | :--- | :--- |
 | `chicago-hilal` | Chicago Hilal Committee | North America (US) | **Free OSS** |
 | `umm-al-qura` | Umm al-Qura (Reference Baseline) | Saudi Arabia | **Free OSS** |
-| `toronto-hilal` | Hilal Committee of Metropolitan Toronto | Canada | Paid Cloud |
-| `new-crescent-uk` | New Crescent Society | United Kingdom | Paid Cloud |
-| `wifaqul-ulama-uk` | Wifaqul Ulama UK | United Kingdom | Paid Cloud |
-| `moonsighting-australia` | Moonsighting Australia | Australia | Paid Cloud |
-| `indonesia-bmkg` | Kemenag RI / BMKG (MABIMS) | Indonesia / SE Asia | Paid Cloud |
-| `pakistan-ruet` | Central Ruet-e-Hilal Committee (MORA) | Pakistan | Paid Cloud |
-| `palestine-darifta` | Dar al-Ifta al-Filastiniyah | Palestine / Jerusalem | Paid Cloud |
+| `toronto-hilal` | Hilal Committee of Metropolitan Toronto | Canada | Premium |
+| `new-crescent-uk` | New Crescent Society | United Kingdom | Premium |
+| `wifaqul-ulama-uk` | Wifaqul Ulama UK | United Kingdom | Premium |
+| `moonsighting-australia` | Moonsighting Australia | Australia | Premium |
+| `indonesia-bmkg` | Kemenag RI / BMKG (MABIMS) | Indonesia / SE Asia | Premium |
+| `pakistan-ruet` | Central Ruet-e-Hilal Committee (MORA) | Pakistan | Premium |
+| `palestine-darifta` | Dar al-Ifta al-Filastiniyah | Palestine / Jerusalem | Premium |
+| `morocco-habous` | Ministry of Habous & Islamic Affairs | Morocco (Africa) | Premium |
+| `south-africa-wifaq` | Wifaqul Ulama South Africa | South Africa (Africa) | Premium |
+| `germany-zmd` | Zentralrat der Muslime (islam.de) | Germany / Central Europe | Premium |
+| `spain-cie` | Comisión Islámica de España (CIE) | Spain (Europe) | Premium |
 
 ## Developer Documentation
 
