@@ -381,6 +381,14 @@ export function computePollingWindow(
   }
 
   if (hijriDay === 29) {
+    const hourStr = new Intl.DateTimeFormat("en-US", {
+      timeZone: committee.timezone,
+      hour: "numeric",
+      hour12: false,
+    }).format(now);
+    const localHour = Number.parseInt(hourStr, 10) % 24;
+    const isMaghribWindow = Number.isFinite(localHour) && localHour >= 16;
+
     return {
       committeeSlug: committee.slug,
       timezone: committee.timezone,
@@ -388,8 +396,10 @@ export function computePollingWindow(
       currentHijriDay: hijriDay,
       next29thEvening,
       windowState: "active_29th",
-      recommendedPollIntervalMinutes: 15,
-      reason: "Active 29th-night sighting window; polling committee adapter every 15 minutes.",
+      recommendedPollIntervalMinutes: isMaghribWindow ? 15 : 60,
+      reason: isMaghribWindow
+        ? `Active 29th-night Maghrib sighting window (${localHour}:00 in ${committee.timezone}); polling every 15 minutes.`
+        : `29th day daytime (${localHour}:00 in ${committee.timezone}); polling hourly until Maghrib evening window (16:00 local).`,
     };
   }
 
