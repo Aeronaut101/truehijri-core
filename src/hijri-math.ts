@@ -212,7 +212,34 @@ export function resolveDateFromMonths(
 
   const uqRef = getUmmAlQuraDate(effectiveIso);
 
-  const buildCalcRef = (committeeDay: number | null): CalculatedReference | undefined => {
+  const computeCrossMonthDayDiff = (
+    cYear: number,
+    cMonth: number,
+    cDay: number,
+  ): number => {
+    if (cYear === uqRef.year && cMonth === uqRef.month) {
+      return cDay - uqRef.day;
+    }
+    // Search nearby Umm al-Qura dates (+/- 5 days) to find exact calendar offset across month/year boundaries
+    for (let offset = 1; offset <= 5; offset++) {
+      const minus = getUmmAlQuraDate(addDaysIso(effectiveIso, -offset));
+      if (minus.year === cYear && minus.month === cMonth && minus.day === cDay) {
+        return -offset;
+      }
+      const plus = getUmmAlQuraDate(addDaysIso(effectiveIso, offset));
+      if (plus.year === cYear && plus.month === cMonth && plus.day === cDay) {
+        return offset;
+      }
+    }
+    // Fallback for larger divergences: approximate by 29.53-day lunar months
+    const cOrdinal = cYear * 12 + cMonth;
+    const uqOrdinal = uqRef.year * 12 + uqRef.month;
+    return Math.round((cOrdinal - uqOrdinal) * 29.53 + (cDay - uqRef.day));
+  };
+
+  const buildCalcRef = (
+    committeeDate: { year: number; month: number; day: number } | null,
+  ): CalculatedReference | undefined => {
     if (!options.includeCalculatedReference) return undefined;
     return {
       source: "umm-al-qura",
@@ -221,7 +248,9 @@ export function resolveDateFromMonths(
       monthName: uqRef.monthName,
       day: uqRef.day,
       formatted: uqRef.formatted,
-      dayDifference: committeeDay !== null ? committeeDay - uqRef.day : 0,
+      dayDifference: committeeDate
+        ? computeCrossMonthDayDiff(committeeDate.year, committeeDate.month, committeeDate.day)
+        : 0,
     };
   };
 
@@ -283,6 +312,13 @@ export function resolveDateFromMonths(
     };
   }
 
+  // Day 30 on a non-calculated committee whose current month length is not yet confirmed
+  // is provisional until the 29th-night sighting announcement is issued.
+  const isProvisionalDay30 =
+    committee.methodology !== "calculated" &&
+    dayOfMonth === 30 &&
+    current.lengthDays === null;
+
   const formatted = `${dayOfMonth} ${current.monthName} ${current.hijriYear} AH`;
   return {
     source: committee.slug,
@@ -305,13 +341,21 @@ export function resolveDateFromMonths(
       gregorianStart: current.gregorianStart,
       previousMonthDays: prev?.lengthDays ?? null,
       currentMonthLength: current.lengthDays,
-      sightingStatus: current.sightingStatus,
+      sightingStatus: isProvisionalDay30 ? "pending_announcement" : current.sightingStatus,
       next29thEvening,
       announcementUrl: current.announcementUrl ?? committee.officialUrl,
       ingestedVia: current.ingestedVia,
     },
     fallbackUsed: false,
-    calculatedReference: buildCalcRef(dayOfMonth),
+    provisional: isProvisionalDay30,
+    provisionalReason: isProvisionalDay30
+      ? `Tentative Day 30 — pending 29th-night sighting on ${next29thEvening} (could become 1st of next month if crescent is sighted).`
+      : null,
+    calculatedReference: buildCalcRef({
+      year: current.hijriYear,
+      month: current.hijriMonth,
+      day: dayOfMonth,
+    }),
   };
 }
 

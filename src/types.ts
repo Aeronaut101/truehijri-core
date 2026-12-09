@@ -115,6 +115,8 @@ export interface CurrentLunarResponse {
     ingestedVia: IngestionSource | null;
   };
   fallbackUsed: false;
+  provisional?: boolean;
+  provisionalReason?: string | null;
   calculatedReference?: CalculatedReference;
 }
 
