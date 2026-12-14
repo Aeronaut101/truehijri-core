@@ -8,18 +8,18 @@ import {
 } from "./types";
 
 const MONTH_ALIASES: Array<[RegExp, number]> = [
-  [/muhar+am/i, 1],
-  [/safar/i, 2],
-  [/rabi[\s'\-`’]*(?:al|ul|u|i)[\s'\-`’]*(?:awwal|awal|oula|ula|1|i\b)/i, 3],
-  [/rabi[\s'\-`’]*(?:al|ul|u|i)[\s'\-`’]*(?:thani|sani|akhir|aakhir|akhira|ukhra|2|ii\b)/i, 4],
-  [/j[au]m[aā]+d[aiy]*[\s'\-`’]*(?:al|ul|u|i)?[\s'\-`’]*(?:awwal|awal|oula|ula|ūlā|1|i\b)/i, 5],
-  [/j[au]m[aā]+d[aiy]*[\s'\-`’]*(?:al|ul|u|i)?[\s'\-`’]*(?:thani|sani|akhir|aakhir|akhirah|ukhra|ukhrā|2|ii\b)/i, 6],
-  [/rajab/i, 7],
-  [/sha['’`]?b[aā]n/i, 8],
-  [/rama[dz][aā]n|ramadhan/i, 9],
-  [/shaww?[aā]l/i, 10],
-  [/dh?u[l'\-\s]*(?:al[\-\s]*)?(?:q[aā]['’`]?dah?|qi['’`]?dah?|qa'da|qada)/i, 11],
-  [/dh?u[l'\-\s]*(?:al[\-\s]*)?hijj?ah?/i, 12],
+  [/muhar+[ae]m/i, 1],
+  [/saf[ae]r/i, 2],
+  [/(?:rabi[\s'\-`’]*(?:al|ul|u|i|el)?[\s'\-`’]*(?:awwal|awal|oula|ula|evvel|1|i\b)|^r\.?\s*evvel$)/i, 3],
+  [/(?:rabi[\s'\-`’]*(?:al|ul|u|i|ath|at|as|el)?[\s'\-`’]*(?:thani|sani|akhir|aakhir|akhira|ukhra|ahir|2|ii\b)|^r\.?\s*ahir$)/i, 4],
+  [/(?:j[au]m[a]+d[aiy]*[\s'\-`’]*(?:al|ul|u|i)?[\s'\-`’]*(?:awwal|awal|oula|ula|1|i\b)|cemaziyelevvel|^c\.?\s*evvel$)/i, 5],
+  [/(?:j[au]m[a]+d[aiy]*[\s'\-`’]*(?:al|ul|u|i|ath|at|as|us)?[\s'\-`’]*(?:thani|sani|akhir|aakhir|akhirah|akhira|ukhra|2|ii\b)|cemaziyelahir|^c\.?\s*ahir$)/i, 6],
+  [/rajab|rece[bp]/i, 7],
+  [/sha'?b[a]n|saban/i, 8],
+  [/rama[dz][a]n|ramadhan/i, 9],
+  [/shaww?[a]l|sevval/i, 10],
+  [/(?:dh?u|z[ui])[l'\-\s]*(?:al[\-\s]*)?(?:q[ai]'?dah?|qa'da|qada)|zilkade/i, 11],
+  [/(?:dh?u|z[ui])[l'\-\s]*(?:al[\-\s]*)?hijj?ah?|zilhicce/i, 12],
 ];
 
 const GREGORIAN_MONTHS: Record<string, number> = {
@@ -41,7 +41,8 @@ export function parseHijriMonthNumber(raw: string): number | null {
   const cleaned = raw
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[’'`]/g, "'")
+    .replace(/[\u02B0-\u02FF‘’'`]/g, "")
+    .replace(/\u0131/g, "i")
     .trim();
   for (const [pattern, num] of MONTH_ALIASES) {
     if (pattern.test(cleaned)) return num;
